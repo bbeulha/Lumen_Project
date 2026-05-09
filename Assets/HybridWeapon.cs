@@ -7,7 +7,7 @@ public class HybridWeapon : MonoBehaviour
     public enum WeaponMode { Laser, Blade }
 
     [Header("Weapon Settings")]
-    public WeaponMode currentMode = WeaponMode.Laser;
+    public WeaponMode currentMode = WeaponMode.Blade;
     public GameObject bladeObject;
     public GameObject laserVisual; // 레이저 시각 효과 오브젝트
 
