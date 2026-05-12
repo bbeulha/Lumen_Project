@@ -76,8 +76,8 @@ public class HandWeaponManager : MonoBehaviour
                 }
                 else
                 {
-                    // [방패를 끌 때] 손가락 중 하나라도 0.2 이하로 '확실히' 펴지면 꺼짐
-                    if (indexCurled < 0.2f || middleCurled < 0.2f || ringCurled < 0.2f)
+                    // [방패를 끌 때] 0.2 이하로 '확실히' 펴지면 꺼짐
+                    if (indexCurled < 0.2f && middleCurled < 0.2f && ringCurled < 0.2f)
                     {
                         leftShieldObject.SetActive(false);
                     }

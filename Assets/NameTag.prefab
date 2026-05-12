@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6403234276873277722}
   - component: {fileID: 6181199289236564411}
   - component: {fileID: 3343995207614840570}
-  - component: {fileID: 423378996048682882}
+  - component: {fileID: 332273362914313026}
   m_Layer: 0
   m_Name: NameTag
   m_TagString: Untagged
@@ -28,7 +28,7 @@ RectTransform:
   m_GameObject: {fileID: 4735066388296983026}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -127,8 +127,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 5
+  m_fontSizeBase: 5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -172,7 +172,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 6181199289236564411}
   m_maskType: 0
---- !u!114 &423378996048682882
+--- !u!114 &332273362914313026
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -181,8 +181,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 4735066388296983026}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7648e48fba3310e48946cf04cbdefe1e, type: 3}
+  m_Script: {fileID: 11500000, guid: 89c7aaf3f0bcdb941ba5c24d2f48be9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 0}
-  bulletSpeed: 2

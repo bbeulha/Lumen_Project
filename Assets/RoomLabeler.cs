@@ -26,7 +26,7 @@ public class RoomLabeler : MonoBehaviour
             string itemName = anchor.Label.ToString();
 
             // 2. 사물의 정중앙에서 위로 50cm(0.5f) 띄운 위치 계산
-            Vector3 spawnPos = anchor.transform.position + new Vector3(0, 0.5f, 0);
+            Vector3 spawnPos = anchor.transform.position + new Vector3(0, 0.1f, 0);
 
             // 3. 이름표 생성!
             GameObject labelObj = Instantiate(nameTagPrefab, spawnPos, Quaternion.identity);

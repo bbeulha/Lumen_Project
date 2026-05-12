@@ -31,7 +31,6 @@ public class EnemySpawner : MonoBehaviour
                 Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
 
                 Debug.Log("책상 위에 적 소환 완료!");
-                break; // 하나만 소환하고 끝냅니다.
             }
         }
     }
