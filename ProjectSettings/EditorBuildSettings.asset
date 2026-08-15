@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/1. JH/Scenes/TitleScene.unity
+    guid: 5bf48cfe37aadcb498363e2a2f432b47
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/1. JH/Scenes/GameOverScene.unity
+    guid: 6579b722735e8c446a3f135fb58926fe
+  - enabled: 1
+    path: Assets/1. JH/Scenes/EndingScene.unity
+    guid: 949db1b3627d74541ba59064e1d2a50b
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 0e103fa6726351e459320b556a0a3a05,
       type: 2}

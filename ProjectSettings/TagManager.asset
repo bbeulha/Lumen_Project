@@ -5,15 +5,23 @@ TagManager:
   serializedVersion: 2
   tags:
   - Shield
+  - Bullet
+  - Enemy
+  - Weapon
+  - Exp
+  - Hand
+  - CinemachineTarget
+  - Item
+  - Boss
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Overlay UI
   - Water
   - UI
   - Enemy
-  - 
+  - Shield
   - 
   - 
   - 
