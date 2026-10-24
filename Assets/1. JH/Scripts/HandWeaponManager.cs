@@ -9,7 +9,7 @@ public class HandWeaponManager : MonoBehaviour
     public PlayerWeapon playerWeapon;
 
     [Header("Audio Settings")]
-    public AudioSource laserAudioSource; // ⭐ 여기 Inspector에 Audio Source를 넣어주면 됩니다!
+    public AudioSource laserAudioSource;
 
     [Header("Weapon Stats")]
     public int laserDamage = 15;
@@ -21,7 +21,7 @@ public class HandWeaponManager : MonoBehaviour
     private float laserTimer = 0f;
 
     [HideInInspector] public bool isPinching;
-    private bool wasPinching = false; // ⭐ 이전 프레임의 핀치 상태 기억용
+    private bool wasPinching = false;
 
     void Start()
     {
@@ -50,20 +50,18 @@ public class HandWeaponManager : MonoBehaviour
             laserLine.startWidth = laserThickness;
             laserLine.endWidth = laserThickness;
 
-            // ⭐ [소리 칼같이 끊는 핵심 로직!]
+            // ⭐ [소리 로직]
             if (isPinching && !wasPinching)
             {
-                // 핀치를 방금 시작함 -> 지이잉 소리 켜기!
                 if (laserAudioSource != null && !laserAudioSource.isPlaying) laserAudioSource.Play();
             }
             else if (!isPinching && wasPinching)
             {
-                // 핀치를 방금 놓음 -> 소리 즉시 끄기!
                 if (laserAudioSource != null) laserAudioSource.Stop();
             }
-            wasPinching = isPinching; // 상태 업데이트
+            wasPinching = isPinching;
 
-            // --- (이하 레이저 발사 및 타격 로직 동일) ---
+            // --- ⭐ 레이저 발사 및 타격 로직 ---
             if (isPinching && laserLine != null)
             {
                 laserLine.SetPosition(0, rightHand.PointerPose.position);
@@ -72,13 +70,27 @@ public class HandWeaponManager : MonoBehaviour
                 if (Physics.Raycast(rightHand.PointerPose.position, rightHand.PointerPose.forward, out hit, 10f))
                 {
                     laserLine.SetPosition(1, hit.point);
-                    if (hit.collider.CompareTag("Enemy"))
+
+                    // ⭐ 1. 적(Enemy) 또는 보스(Boss) 공격 판정
+                    if (hit.collider.CompareTag("Enemy") || hit.collider.CompareTag("Boss"))
                     {
                         EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
                         if (enemy != null && laserTimer >= laserAttackInterval)
                         {
                             playerWeapon.DealDamage(enemy);
                             laserTimer = 0f;
+                        }
+                    }
+
+                    // ⭐ 2. 아이템(Item) 획득 판정 추가!
+                    else if (hit.collider.CompareTag("Item"))
+                    {
+                        ItemEffect item = hit.collider.GetComponentInParent<ItemEffect>();
+                        if (item != null)
+                        {
+                            // 레이저가 닿으면 ItemEffect.cs 안에 있는 CollectItem() 함수를 호출해서 먹음 처리!
+                            // (주의: ItemEffect.cs에서 void CollectItem()을 public void CollectItem()으로 바꿔주셔야 합니다.)
+                            item.CollectItem();
                         }
                     }
                 }
@@ -90,7 +102,6 @@ public class HandWeaponManager : MonoBehaviour
         }
         else
         {
-            // 손 인식 끊기면 소리도 안전하게 끄기
             if (laserAudioSource != null && laserAudioSource.isPlaying) laserAudioSource.Stop();
             wasPinching = false;
         }

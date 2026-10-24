@@ -1,36 +1,70 @@
 ﻿using UnityEngine;
 using System.Collections;
+using TMPro;
 using Oculus.Interaction;
 using Oculus.Interaction.Input;
 
 public class ItemEffect : MonoBehaviour
 {
     public enum ItemType { NukeBomb, TimeSlow, PowerUp }
+
     [Header("아이템 종류 선택")]
     public ItemType myType = ItemType.NukeBomb;
 
     [Header("옵션 설정")]
-    public int bombDamage = 80;          // 폭탄 광역 데미지
-    public float effectDuration = 8f;    // 감속/파워업 지속 시간
+    public int bombDamage = 80;
+    public float effectDuration = 8f;
+
+    [Header("UI 텍스트 참조 (이름표)")]
+    public TextMeshProUGUI itemText;
 
     private bool isCollected = false;
 
-    void Update()
-    {
-        if (isCollected) return;
+    // ⭐ startPos와 Update() 함수는 새 에셋(SimpleGemsAnim)이 담당하므로 삭제
 
-        // 평소에는 가구 위에 떠서 빙글빙글 회전 (홀로그램 느낌)
-        transform.Rotate(Vector3.up * 60f * Time.deltaTime);
-        float newY = transform.position.y + Mathf.Sin(Time.time * 4f) * 0.0015f;
-        transform.position = new Vector3(transform.position.x, newY, transform.position.z);
+    void Start()
+    {
+        if (itemText != null)
+        {
+            switch (myType)
+            {
+                case ItemType.NukeBomb:
+                    itemText.text = "BOMB";
+                    itemText.color = Color.red;
+                    break;
+                case ItemType.TimeSlow:
+                    itemText.text = "SLOW";
+                    itemText.color = new Color(0.2f, 0.8f, 1f);
+                    break;
+                case ItemType.PowerUp:
+                    itemText.text = "POWER UP";
+                    itemText.color = Color.green;
+                    break;
+            }
+        }
     }
 
-    // ⭐ [맨손 직접 줍기] 손이 아이템 닿은 상태에서 그립(중지/무명지 핀치 또는 주먹)을 쥐었을 때 획득!
+    void Update()
+    {
+        if (Camera.main != null)
+        {
+            Vector3 directionToCamera = transform.position - Camera.main.transform.position;
+            directionToCamera.y = 0;
+            transform.rotation = Quaternion.LookRotation(directionToCamera);
+
+            if (itemText != null && itemText.enabled)
+            {
+                Vector3 textDirToCamera = itemText.transform.position - Camera.main.transform.position;
+                textDirToCamera.y = 0; 
+                itemText.transform.rotation = Quaternion.LookRotation(textDirToCamera);
+            }
+        }
+    }
+
     void OnTriggerStay(Collider other)
     {
         if (isCollected) return;
 
-        // 닿은 대상이 손(Hand)일 때만 검사
         if (other.CompareTag("Hand") || other.name.Contains("Hand") || other.name.Contains("Index") || other.name.Contains("Thumb"))
         {
             OVRHand[] hands = FindObjectsOfType<OVRHand>();
@@ -38,11 +72,9 @@ public class ItemEffect : MonoBehaviour
             {
                 if (hand.IsTracked)
                 {
-                    // 중지나 무명지를 구부렸을 때 (그립 쥐기)
                     bool isGripping = hand.GetFingerIsPinching(OVRHand.HandFinger.Middle) ||
                                       hand.GetFingerIsPinching(OVRHand.HandFinger.Ring);
 
-                    // 손과 아이템의 거리가 가까울 때 (0.3미터 이내)
                     if (isGripping && Vector3.Distance(transform.position, hand.transform.position) < 0.3f)
                     {
                         CollectItem();
@@ -53,22 +85,24 @@ public class ItemEffect : MonoBehaviour
         }
     }
 
-    // 물리적으로 손 collider에 직접 닿았을 때도 즉시 획득 처리
     void OnTriggerEnter(Collider other)
     {
         if (isCollected) return;
-        if (other.CompareTag("Hand") || other.name.Contains("Hand"))
+
+        if (other.CompareTag("Hand") || other.name.Contains("Hand") ||
+            other.CompareTag("Laser") || other.name.Contains("Laser") ||
+            other.CompareTag("Blade") || other.name.Contains("Blade") ||
+            other.CompareTag("Weapon")) 
         {
             CollectItem();
         }
     }
 
-    void CollectItem()
+    public void CollectItem()
     {
         if (isCollected) return;
         isCollected = true;
 
-        // 획득 효과음 재생
         if (SoundManager.Instance != null && SoundManager.Instance.shieldBlockClip != null)
             SoundManager.Instance.PlaySFX(SoundManager.Instance.shieldBlockClip, transform.position, 1.0f);
 
@@ -99,8 +133,17 @@ public class ItemEffect : MonoBehaviour
                 break;
         }
 
-        GetComponent<Collider>().enabled = false;
-        if (GetComponent<Renderer>() != null) GetComponent<Renderer>().enabled = false;
+        if (GetComponent<Collider>() != null)
+            GetComponent<Collider>().enabled = false;
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>();
+        foreach (Renderer r in renderers)
+        {
+            r.enabled = false;
+        }
+
+        if (itemText != null)
+            itemText.enabled = false;
 
         float waitTime = (myType == ItemType.NukeBomb) ? 0.5f : effectDuration + 1f;
         Destroy(gameObject, waitTime);
@@ -115,7 +158,6 @@ public class ItemEffect : MonoBehaviour
 
         enemies = GameObject.FindGameObjectsWithTag("Enemy");
         foreach (GameObject e in enemies) { e.SendMessage("ApplySlow", 1.0f, SendMessageOptions.DontRequireReceiver); }
-        Debug.Log("⏰ [크로노 감속 종료] 적들 속도가 정상화되었습니다.");
     }
 
     IEnumerator WeaponPowerUpRoutine(HandWeaponManager weapon)

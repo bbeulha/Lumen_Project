@@ -34,10 +34,11 @@ public class MainMenuManager : MonoBehaviour
         if (SoundManager.Instance != null) SoundManager.Instance.PlayBGM(SoundManager.Instance.titleBgm);
     }
 
-    // MainMenuManager.cs 안의 StartNewGame() 함수 덮어쓰기!
     public void StartNewGame()
     {
-        // ⭐ 씬 로딩 전에 전투 BGM(또는 1번 씬 노래)을 즉시 강제 재생!
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+
         if (SoundManager.Instance != null && SoundManager.Instance.battleBgm != null)
         {
             SoundManager.Instance.PlayBGM(SoundManager.Instance.battleBgm);

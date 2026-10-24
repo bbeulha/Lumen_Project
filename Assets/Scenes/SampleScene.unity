@@ -2690,6 +2690,7 @@ GameObject:
   - component: {fileID: 492260987}
   - component: {fileID: 492260989}
   - component: {fileID: 492260988}
+  - component: {fileID: 492260990}
   m_Layer: 0
   m_Name: Energy_Blade
   m_TagString: Weapon
@@ -2895,6 +2896,33 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0000001, y: 2.0000002, z: 1.0000004}
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940698}
+--- !u!54 &492260990
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492260982}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &601675455
 GameObject:
   m_ObjectHideFlags: 0
@@ -4732,7 +4760,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   leftHand: {fileID: 856342453}
-  offset: {x: 0, y: 0, z: 0}
+  positionOffset: {x: 0, y: 0.05, z: 0.2}
+  rotationOffset: {x: 90, y: 0, z: 0}
 --- !u!64 &845719451
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5059,6 +5088,7 @@ MonoBehaviour:
   leftHand: {fileID: 856342453}
   playerCamera: {fileID: 1016511584}
   menuManager: {fileID: 875151348}
+  headGazeThreshold: 45
   palmFacingThreshold: 0.6
   maxPinchDuration: 0.4
   cooldownTime: 0.5
@@ -5373,6 +5403,7 @@ MonoBehaviour:
   leftHand: {fileID: 856342453}
   playerCamera: {fileID: 1016511584}
   menuManager: {fileID: 875151348}
+  headGazeThreshold: 45
   palmFacingThreshold: 0.6
   maxPinchDuration: 0.4
   cooldownTime: 0.5
@@ -5809,6 +5840,7 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   isShieldActive: 0
+  invincibilityDuration: 1
   playerHpSlider: {fileID: 730769972}
   redScreenImage: {fileID: 1080733087}
 --- !u!114 &1016511596
@@ -5827,6 +5859,7 @@ MonoBehaviour:
   expToLevelUp: 100
   currentLevel: 1
   skillSelectionUI: {fileID: 330503377}
+  playerHead: {fileID: 1016511584}
 --- !u!1 &1021670600
 GameObject:
   m_ObjectHideFlags: 0
@@ -7087,6 +7120,7 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   isShieldActive: 0
+  invincibilityDuration: 1
   playerHpSlider: {fileID: 0}
   redScreenImage: {fileID: 0}
 --- !u!1 &1449659366
@@ -10125,94 +10159,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2141439513}
   m_CullTransparentMesh: 1
---- !u!1001 &7838621834561430977
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1841885137946708781, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_Name
-      value: SoundManager
-      objectReference: {fileID: 0}
-    - target: {fileID: 1949237302385452018, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1949237302385452018, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1949237302385452018, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1949237302385452018, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1949237302385452018, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1949237302385452018, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1949237302385452018, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1949237302385452018, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1949237302385452018, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1949237302385452018, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6615151514477821687, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: bossBgm
-      value: 
-      objectReference: {fileID: 8300000, guid: b5778fdad3a13dc49a3d23d07b9b0bb2, type: 3}
-    - target: {fileID: 6615151514477821687, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: laserShootClip
-      value: 
-      objectReference: {fileID: 8300000, guid: e96a84f66ed7d4eaabbfb352f63add7e, type: 3}
-    - target: {fileID: 6615151514477821687, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: shieldBlockClip
-      value: 
-      objectReference: {fileID: 8300000, guid: a073e98bbb0ab4accad92296df54d326, type: 3}
-    - target: {fileID: 6615151514477821687, guid: 8b621a98795781c4d97a5cf6859c74e2,
-        type: 3}
-      propertyPath: spawnWarningClip
-      value: 
-      objectReference: {fileID: 8300000, guid: 846c5ca1cc77f4e3d963261b770e1e69, type: 3}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8b621a98795781c4d97a5cf6859c74e2, type: 3}
 --- !u!1001 &8522272665029035300
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10300,7 +10246,6 @@ SceneRoots:
   - {fileID: 813019873}
   - {fileID: 1636572265}
   - {fileID: 2038984409}
-  - {fileID: 7838621834561430977}
   - {fileID: 982259098}
   - {fileID: 875151349}
   - {fileID: 89125058}

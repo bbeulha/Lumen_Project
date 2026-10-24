@@ -6,8 +6,10 @@ public class PlayerExperience : MonoBehaviour
     public int expToLevelUp = 100;
     public int currentLevel = 1;
 
-    // 띄워줄 전체 스킬 UI 캔버스
     public GameObject skillSelectionUI;
+
+    [Header("플레이어 시선 추적")]
+    public Transform playerHead;
 
     public void AddExperience(int amount)
     {
@@ -26,19 +28,33 @@ public class PlayerExperience : MonoBehaviour
 
         if (skillSelectionUI != null)
         {
-            // 1. 스킬 UI 창을 눈앞에 켭니다.
             skillSelectionUI.SetActive(true);
 
-            // 2. 스킬 UI 매니저에게 "스킬 3개 랜덤으로 뽑아줘!" 라고 명령합니다.
+            if (playerHead != null)
+            {
+                // 플레이어 눈앞 1.2m 위치로 강제 소환
+                Vector3 spawnPos = playerHead.position + playerHead.forward * 1.2f;
+                skillSelectionUI.transform.position = spawnPos;
+
+                // 스킬창이 눕지 않고 반듯하게 서서 플레이어를 바라보게 회전
+                Vector3 directionToCamera = skillSelectionUI.transform.position - playerHead.position;
+                directionToCamera.y = 0;
+                skillSelectionUI.transform.rotation = Quaternion.LookRotation(directionToCamera);
+
+                Debug.Log("스킬창 시선 동기화 완료!");
+            }
+            else
+            {
+                Debug.LogError("playerHead가 연결되지 않았습니다! 인스펙터를 확인하세요.");
+            }
+
             SkillUIManager uiManager = skillSelectionUI.GetComponent<SkillUIManager>();
             if (uiManager != null)
             {
                 uiManager.RollRandomSkills();
             }
 
-            // 3. 게임 세상의 시간을 완전히 멈춥니다! (적 이동, 총알 등 전부 정지)
             Time.timeScale = 0f;
-            Debug.Log("레벨 업! 시간이 멈추고 스킬 카드가 나타납니다.");
         }
     }
 }

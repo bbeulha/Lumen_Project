@@ -146,13 +146,13 @@ public class GameFlowManager : MonoBehaviour
         if (!foundRoomCenter) spawnPosition = Vector3.zero;
 
         // ⭐ [보스 눕방 완벽 해결!] 발밑이 바닥에 파묻히지 않도록 높이(y)를 1.2m 공중으로 띄웁니다!
-        spawnPosition.y = 1.2f;
+        spawnPosition.y = 0.5f;
 
         // ⭐ 보스 생성! (모든 배틀 음악이 죽은 상태에서, 보스 몸통에 달린 오디오만 단독으로 보스 BGM을 재생합니다!)
         if (bossPrefab != null)
         {
             Instantiate(bossPrefab, spawnPosition, Quaternion.identity);
-            Debug.Log("🚨 보스 단 1마리 소환 완료! (높이 1.2m 띄움 - 안 눕습니다!)");
+            Debug.Log("🚨 보스 단 1마리 소환 완료! ");
         }
 
         // ⭐ [2차 철통 방어 - 핵심!] 보스를 불렀으니 이 매니저 스크립트의 Update 루프를 물리적으로 완전히 꺼버립니다!!

@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 public class SkillUIManager : MonoBehaviour
 {
+    [Header("References")]
+    public Transform playerEye;              // 플레이어 눈(CenterEyeAnchor)
+
     public SkillCardButton[] skillCards = new SkillCardButton[3];
     public Dictionary<SkillCardButton.UpgradeType, int> skillLevels = new Dictionary<SkillCardButton.UpgradeType, int>();
 
@@ -21,6 +24,35 @@ public class SkillUIManager : MonoBehaviour
         InitializeSkillLevels();
     }
 
+    // ⭐ 스킬창이 켜지는 순간(SetActive(true)가 되는 순간) 무조건 실행됩니다!
+    void OnEnable()
+    {
+        MoveToPlayerFront();
+    }
+
+    // 플레이어 눈앞 1.5m 위치로 이동시키는 함수
+    public void MoveToPlayerFront()
+    {
+        if (playerEye == null)
+        {
+            GameObject foundEye = GameObject.Find("CenterEyeAnchor");
+            if (foundEye != null) playerEye = foundEye.transform;
+            else if (Camera.main != null) playerEye = Camera.main.transform;
+        }
+
+        if (playerEye != null)
+        {
+            // 1. 거리를 1.5f에서 0.7f로 줄여서 손이 닿게 가까이 배치
+            Vector3 spawnPosition = playerEye.position + playerEye.forward * 0.7f;
+
+            // 2. 높이를 눈높이보다 살짝 아래(가슴~배 위치)로 내려서 포크하기 편하게 조절
+            spawnPosition.y = playerEye.position.y - 0.15f;
+
+            transform.position = spawnPosition;
+            transform.rotation = Quaternion.LookRotation(transform.position - playerEye.position);
+        }
+    }
+
     private void InitializeSkillLevels()
     {
         foreach (var skill in allAvailableSkills)
@@ -31,11 +63,11 @@ public class SkillUIManager : MonoBehaviour
 
     public void RollRandomSkills()
     {
+        // 스킬 셔플 및 카드 세팅
         if (skillLevels.Count == 0) InitializeSkillLevels();
 
         List<SkillCardButton.UpgradeType> deck = new List<SkillCardButton.UpgradeType>(allAvailableSkills);
 
-        // 안전한 무작위 셔플 (매번 다른 스킬이 뜨도록 보장)
         for (int i = 0; i < deck.Count; i++)
         {
             SkillCardButton.UpgradeType temp = deck[i];
@@ -52,7 +84,7 @@ public class SkillUIManager : MonoBehaviour
         }
     }
 
-    // ⭐ 카드가 선택되면 레벨을 올리고 '창 닫기'까지 완벽하게 직접 처리합니다!
+    // 카드가 선택되면 레벨을 올리고 스킬 창 닫기
     public void SelectSkillAndClose(SkillCardButton.UpgradeType type)
     {
         if (skillLevels.ContainsKey(type)) skillLevels[type]++;
@@ -63,9 +95,7 @@ public class SkillUIManager : MonoBehaviour
         // 1. 시간 정상화
         Time.timeScale = 1f;
 
-        // 2. 창 확실하게 닫기 (최상위 캔버스 또는 현재 오브젝트를 찾아 끔)
-        Canvas parentCanvas = GetComponentInParent<Canvas>();
-        if (parentCanvas != null) parentCanvas.gameObject.SetActive(false);
-        else gameObject.SetActive(false);
+        // 2. 스킬 창 끄기
+        gameObject.SetActive(false);
     }
 }

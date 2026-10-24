@@ -190,6 +190,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0eeeadd6e157f14dabe7882c2f210f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &5492734007929799243
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7630442581572687036}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7630442581572687036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5492734007929799243}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 11860, y: 9906, z: 5865}
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8576622936829468415}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6297265439589603275
 GameObject:
   m_ObjectHideFlags: 0
@@ -294,6 +325,7 @@ GameObject:
   - component: {fileID: 3946924249488685154}
   - component: {fileID: 1341515278767279568}
   - component: {fileID: 5768181342691951612}
+  - component: {fileID: 2698574626990961491}
   m_Layer: 6
   m_Name: Enemy_Boss
   m_TagString: Boss
@@ -533,6 +565,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2698574626990961491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6540963745548246656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4df2c5e32b491e4190ed69d81abbf04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackInterval: 5
+  projectilePrefab: {fileID: 6678206456911658120, guid: 482d02c0b4b4d47489e090d0949d6929,
+    type: 3}
+  firePoint: {fileID: 7630442581572687036}
+  attackSound: {fileID: 8300000, guid: f0067d383b71647c884d447e609865c4, type: 3}
 --- !u!1 &6771665524659288008
 GameObject:
   m_ObjectHideFlags: 0
@@ -729,12 +778,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2836004475591196945, guid: f432554f564e69242897607d34218939,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7630442581572687036}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f432554f564e69242897607d34218939, type: 3}
 --- !u!4 &8576622936829468337 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2836004475591197023, guid: f432554f564e69242897607d34218939,
+    type: 3}
+  m_PrefabInstance: {fileID: 5791006890485358574}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8576622936829468415 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2836004475591196945, guid: f432554f564e69242897607d34218939,
     type: 3}
   m_PrefabInstance: {fileID: 5791006890485358574}
   m_PrefabAsset: {fileID: 0}
